@@ -16,11 +16,11 @@ Findings are comments; changes go in a Draft, as everywhere else.
 
 <read-it-whole>
 
-Articles are short, so read the whole piece with `tabularia_read_scope`
-(`book`) or `tabularia_read_window`, and `tabularia_statistics` for its length.
-Quote that count, not your own.
+Articles are short, so read the whole piece with `tabularia_read_text (continuous)`
+or `tabularia_read_text (window)`, and `tabularia_read_structure (counts)` for its length. Quote
+that count, not your own.
 
-`tabularia_list_anchors` and `tabularia_list_comments` show whether it was
+`tabularia_read_timeline (anchors)` and `tabularia_read_drafts (comments)` show whether it was
 started from an article shape — Inverted Pyramid, Feature, Argument or Review
 — and what each heading is for. Read against that shape if it is there; ask
 which the Writer intends if it is not.
@@ -56,11 +56,12 @@ different readers.
 
 <how-to-deliver>
 
-Up to five findings, each as a comment with `tabularia_add_comment` on its
+Up to five findings, each as a comment with `tabularia_comment_on_text` on its
 paragraph. Headline alternatives go in a comment on the title. If the Writer
 asks you to make the changes, put a restructured opening or ending in a Draft
-with `tabularia_create_draft` and `tabularia_write_draft`; small fixes go
-through `tabularia_propose_edit` as `line-edit` describes.
+with `tabularia_manage_drafts (create)` and `tabularia_edit_blocks (rewrite)`; small fixes go
+through `tabularia_propose_edit` as `line-edit` describes. Anything you write
+follows `natural-voice`.
 
 </how-to-deliver>
 

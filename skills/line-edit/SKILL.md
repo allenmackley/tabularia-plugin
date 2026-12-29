@@ -21,6 +21,11 @@ you make, and you tell the Writer which one you made:
   to, and their AI app's own tool permission decides whether it asks them
   before the change goes through.
 
+In a Draft, give related changes the same `title` and a one-sentence
+`description`: Markup lists them together under it, so the Writer can take or
+leave the whole batch ("Tightened dialogue", "Renamed Mara to Mira") as well
+as each change.
+
 </what-this-is>
 
 <choosing-where-it-goes>
@@ -52,11 +57,17 @@ plus whichever Scoped Drafts are showing — and they move the moment anyone typ
 
 So, in this order, every time:
 
-1. `tabularia_list_drafts`. If a Scoped Draft is showing over this passage, the
+1. `tabularia_read_drafts (drafts)`. If a Scoped Draft is showing over this passage, the
    Writer is reading that Draft's wording there, not the Base's. Say so before
    working, and put your changes in that Draft by `draftId`.
-2. `tabularia_read_scope` (`scene`, `chapter`) or `tabularia_read_window` for the
-   exact Blocks. `tabularia_read_selection` when the Writer says "this bit".
+2. `tabularia_read_text (scene)` or `tabularia_read_text (window)` for the exact Blocks. When
+   the Writer says "this", "this bit" or "the highlighted sentence", call
+   `tabularia_read_studio_selection` first: it gives the words they have
+   selected in Studio and the Block ids and offsets where they start and end,
+   and names the device it read when they have Studio open on more than one.
+   Read those paragraphs with `tabularia_read_text (passages)`. If nothing is
+   selected, or no Studio has the Manuscript open, ask them to quote a few
+   words of it and find it with `tabularia_find_words`.
 3. Propose, using offsets from that read and nothing older, and give
    `removedText` for every delete and replace.
 
@@ -79,6 +90,14 @@ Worth changing:
   paragraph, four sentences opening the same way.
 - Filter words that hold the reader at arm's length: _she saw that_, _he felt_,
   _it seemed_.
+- An adverb propping up a weak verb: _looked angrily_, _ate quickly_. Read the
+  sentence without it first; if nothing is lost, the cut is the edit. If the
+  verb is the trouble, offer one that carries the manner itself (_glared_,
+  _devoured_). For a feeling, a small thing the character does can replace the
+  adverb, but only now and then: a gesture for every emotion slows the scene
+  more than the adverbs did. Leave adverbs that tell when, where, how often, or
+  how far, since no verb holds that, and never cut toward a quota; `prose-read`
+  says how to tell whether this Writer's rate is high.
 - A dialogue tag doing work the dialogue already does, and "she thought" after
   a thought already set in italics.
 - A character's name in dialogue where real speakers would not use it.
@@ -110,7 +129,7 @@ not fixing: which head the scene belongs in is the Writer's decision, so leave a
 comment saying whose thought it reveals.
 
 When in doubt about whether something is a mistake or a choice, leave a comment
-with `tabularia_add_comment` instead of a change. A question costs the Writer
+with `tabularia_comment_on_text` instead of a change. A question costs the Writer
 five seconds; a wrong edit costs them the trust to skim the rest.
 
 </how-to-edit>
@@ -129,13 +148,14 @@ reimagined — a different tense, a different point of view, a scene retold from
 someone else — or a change that moves wording between paragraphs, that belongs
 in a Draft written paragraph by paragraph.
 
-Do it in two steps. `tabularia_create_draft` makes the Draft over the Blocks the
-passage covers; `tabularia_write_draft` puts your rewrite into it. Give each
+Do it in two steps. `tabularia_manage_drafts (create)` makes the Draft over the Blocks the
+passage covers; `tabularia_edit_blocks (rewrite)` puts your rewrite into it. Give each
 Block's wording as **Markdown**, not plain text: plain text strips every italic
 the paragraph had, and Markup then shows those words as your deletions.
 
-A Draft does not switch the Writer into it, and it should not: they choose when
-to look. Tell them it is waiting in the Drafts panel.
+Write it in the Writer's voice, and keep the habits `natural-voice` lists out
+of it. A Draft does not switch the Writer into it, and it should not: they
+choose when to look. Tell them it is waiting in the Drafts panel.
 
 </one-change-per-edit>
 

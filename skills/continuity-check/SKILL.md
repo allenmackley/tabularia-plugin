@@ -45,13 +45,13 @@ thorough check would, so the Writer can choose it knowingly.
    at once the fact list you are about to check and the thing the prose has to
    agree with. A Sheet that disagrees with the prose is as strong a finding as a
    Timeline that does, and for the same reason: the Writer wrote both.
-2. `tabularia_list_timelines` — the Writer's own Timelines and markers. These are
+2. `tabularia_read_timeline (timelines)` — the Writer's own Timelines and markers. These are
    the dates and sequences they have already decided matter. A Timeline that
    disagrees with the prose is the strongest kind of finding, because the Writer
    wrote both.
-3. `tabularia_list_anchors` — the Outline, and the point and range Anchors where
+3. `tabularia_read_timeline (anchors)` — the Outline, and the point and range Anchors where
    they have marked things.
-4. `tabularia_project_metadata` — how many Books, and whether this is a Series.
+4. `tabularia_read_structure (outline)` — how many Books, and whether this is a Series.
    A continuity check across a Series is a different scale of job; say so before
    starting one.
 
@@ -59,9 +59,15 @@ thorough check would, so the Writer can choose it knowingly.
 
 <then-search>
 
-`tabularia_search` finds wording across every open Project and answers with the
-Block index and surrounding context of every occurrence. That is the tool for
-this entire job.
+`tabularia_find_words` finds wording across every open Project and answers with the
+Block index and surrounding context of every occurrence. For several names or
+aliases in one explicitly named Project, give it `queries` instead: up to eight,
+each with a unique ID. Each query has its own `matchCount`,
+`hasMore`, and `nextFrom`. Continue each query independently; never sum alias
+counts as a count of distinct passages. Use `tabularia_read_text (passages)` to read
+selected stable Block IDs together. Its `nextOffset` continues within that
+Block when wording is truncated. Inspect the source identity before combining
+results from separate calls, and read again if the source changed.
 
 The answer is a page of matches, and it tells you which page it is: read
 `matchCount` and `truncated` rather than counting the list. When `truncated` is
@@ -99,7 +105,15 @@ Build a list of checkable facts first, then search each one:
 
 Copy editors find chronology the most common slip, and it is as frequent in a
 simple timeline as a complicated one. Check ages against the dates the past is
-set at, not just against each other.
+set at, not just against each other. For a stretch the plot depends on, lay the
+events out on a calendar of your own, day by day, with where each person is.
+Clashes that search cannot find show up there.
+
+In a mystery, or any story with a secret, check the hidden events the same way.
+For whoever did it, find the passages that give them a reason, a means, and a
+chance, and see that all three hold. For each lie, check that the liar had cause
+to tell it, and that what they say stays the same until the story breaks it. Say
+at the start of your report that it gives the solution away.
 
 When a Writer names a specific worry, start there and widen only if it is clean.
 
@@ -111,8 +125,8 @@ Do the quick check first. Its Sheets, Timelines and search results are the
 start of the ledger below, and a contradiction it already found does not need
 finding twice.
 
-Then read with `tabularia_read_window`, 120 Blocks at a time from Block 0,
-until it reports no more Blocks. Do not use `tabularia_read_manuscript` for
+Then read with `tabularia_read_text (window)`, 120 Blocks at a time from Block 0,
+until it reports no more Blocks. Do not use `tabularia_read_text (continuous)` for
 this: a novel in one answer is more than you can hold and check at once, and
 the window's Block indexes are what each finding cites.
 
@@ -120,7 +134,7 @@ As you read, keep a ledger: every fact the prose establishes, each with the
 Block index where it was established. The kinds of fact are the ones the search
 list above names, plus anything the story hangs on that no Sheet records.
 Check each new statement against the ledger before adding it. When one
-disagrees, search for the fact with `tabularia_search` before reporting it: a
+disagrees, search for the fact with `tabularia_find_words` before reporting it: a
 third passage often settles which of the two is the slip, or shows the change
 was deliberate.
 
@@ -150,7 +164,7 @@ Four things that look like findings and are not:
 - **Deliberate contradiction.** An unreliable narrator, a lying character, a
   faulty memory. If a contradiction sits with a character who has reason to lie,
   say that you have noticed it and that it may be intended.
-- **A Draft disagreeing with the Base.** Check `tabularia_list_drafts` before
+- **A Draft disagreeing with the Base.** Check `tabularia_read_drafts (drafts)` before
   reporting. Two versions of a passage are meant to differ — that is what a Draft
   is. Only compare wording inside one composition.
 - **A name the Sheet already knows.** An alias listed on a Sheet is the same
@@ -158,13 +172,13 @@ Four things that look like findings and are not:
   Sheets before reporting any name as inconsistent.
 - **Revision in progress.** If the Writer has an open Review Change or a
   proposal over one of the two passages, the contradiction may already be on its
-  way out. `tabularia_list_review_changes` tells you.
+  way out. `tabularia_read_review (changes)` tells you.
 
 </what-counts-as-a-finding>
 
 <how-to-deliver>
 
-Anchor each finding with `tabularia_add_comment` on the passage you think is
+Anchor each finding with `tabularia_comment_on_text` on the passage you think is
 wrong — usually the later one — and name the other passage in the body with its
 Block index so the Writer can jump to it.
 
@@ -174,14 +188,14 @@ on the prose it disagrees with and name the Sheet and field in the body.
 Do not propose the fix. Which of two passages is wrong is a story decision, and
 the wrong one is often the one that reads better. That holds for the Sheets as
 well: do not correct one, and do not fill in a missing one, unless the Writer
-asks. If they do, `tabularia_write_sheet` is a proposal like any other, and you
+asks. If they do, `tabularia_edit_sheets` is a proposal like any other, and you
 read the Sheets first so you update the one that is there instead of making a
 second.
 
 When the Writer's worry is a sequence rather than a contradiction — "does the
 war actually happen in the order I think it does?" — build them a Timeline
 instead of a list. `tabularia_create_timeline` makes one, and
-`tabularia_add_timeline_marker` marks each passage you found. They can then pin
+`tabularia_mark_timeline` marks each passage you found. They can then pin
 it as a Working Scope and read only those passages in order, which answers the
 question far better than anything you could write in the chat. Reuse a Timeline
 that already carries the title rather than making a second.

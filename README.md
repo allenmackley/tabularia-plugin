@@ -6,21 +6,26 @@ Read and revise a [Tabularia](https://tabularia.app) novel, nonfiction book, art
 
 Install the plugin, then sign in to the Tabularia connector from the plugin's **Connectors** tab. Ask in your own words:
 
-| Skill                | Ask for                                                                 |
-| -------------------- | ----------------------------------------------------------------------- |
-| `structural-read`    | "Does my structure work?" "Does the middle drag?"                       |
-| `continuity-check`   | "Have I contradicted myself?" "Is the timeline consistent?"             |
-| `line-edit`          | "Tighten this chapter." "Fix the grammar in this scene."                |
-| `prose-read`         | "How does this read?" "Am I repeating myself?"                          |
-| `review-triage`      | "What's waiting for me?" "Where did I leave off?"                       |
-| `story-thread-draft` | "Revise this thread across the book in a draft."                        |
-| `story-sheets`       | "Make me a character list." "Update my character sheets from the book." |
-| `synopsis-and-query` | "Write my synopsis." "Draft a query letter."                            |
-| `opening-pages`      | "Would an agent keep reading?" "Does my first chapter hook?"            |
-| `finish-the-book`    | "Add a title page and drop caps." "Make it look like a real book."      |
-| `nonfiction-read`    | "Does my argument hold?" "Is my proposal ready?"                        |
-| `article-edit`       | "Improve this blog post." "Is my headline working?"                     |
-| `screenplay-read`    | "Give me coverage." "Is my script formatted right?"                     |
+| Skill                   | Ask for                                                                     |
+| ----------------------- | --------------------------------------------------------------------------- |
+| `structural-read`       | "Does my structure work?" "Does the middle drag?"                           |
+| `continuity-check`      | "Have I contradicted myself?" "Is the timeline consistent?"                 |
+| `line-edit`             | "Tighten this chapter." "Fix the grammar in this scene."                    |
+| `prose-read`            | "How does this read?" "Am I repeating myself?"                              |
+| `natural-voice`         | "Make this sound less like AI." "Write it the way I would."                 |
+| `review-triage`         | "What's waiting for me?" "Where did I leave off?"                           |
+| `story-thread-draft`    | "Revise this thread across the book in a draft."                            |
+| `story-sheets`          | "Make me a character list." "Update my character sheets from the book."     |
+| `story-structure-beats` | "Put my Save the Cat beats where they really happen." "Name these Anchors." |
+| `story-shape`           | "Which structure does my book fit?" "Map my draft onto the Hero's Journey." |
+| `character-read`        | "Does my villain work?" "Is this ending earned?"                            |
+| `storyboard`            | "Storyboard this scene." "Make a picture for each chapter."                 |
+| `synopsis-and-query`    | "Write my synopsis." "Draft a query letter."                                |
+| `opening-pages`         | "Would an agent keep reading?" "Does my first chapter hook?"                |
+| `finish-the-book`       | "Add a title page and drop caps." "Make it look like a real book."          |
+| `nonfiction-read`       | "Does my argument hold?" "Is my proposal ready?"                            |
+| `article-edit`          | "Improve this blog post." "Is my headline working?"                         |
+| `screenplay-read`       | "Give me coverage." "Is my script formatted right?"                         |
 
 Claude works in a draft. Unless you name one, its changes land in a draft of its own that you read beside the original and merge all at once, one change at a time, or not at all. Ask it to change your text itself and it will, after Tabularia takes a Snapshot; Claude's own tool permissions decide whether it asks you before each change.
 

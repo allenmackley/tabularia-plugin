@@ -18,12 +18,12 @@ script, the logline and synopsis are part of `screenplay-read`.
 
 <read-the-book>
 
-1. `tabularia_project_metadata` for the title, subtitle, series name, the Books
+1. `tabularia_read_structure (outline)` for the title, subtitle, series name, the Books
    and their Chapters, and the description the Book already carries; and
-   `tabularia_statistics` for the word count. Quote that count, not your own.
-2. `tabularia_list_sheets` and `tabularia_list_comments`: the Writer's own notes
+   `tabularia_read_structure (counts)` for the word count. Quote that count, not your own.
+2. `tabularia_list_sheets` and `tabularia_read_drafts (comments)`: the Writer's own notes
    on who matters and what each part is for.
-3. Read the whole Manuscript with `tabularia_read_window`, 120 Blocks at a time.
+3. Read the whole Manuscript with `tabularia_read_text (window)`, 120 Blocks at a time.
    A synopsis written from the first chapters and the last one gets the middle
    wrong, and the middle is where the turns are.
 
@@ -59,7 +59,7 @@ the one thing in a query that can do real harm.
 
 Give the text in the chat, ready to copy into an email or a submission form.
 If the Writer wants to keep it in the Project, save it with
-`tabularia_write_sheet` as a `concept` Sheet named for the document — "Synopsis",
+`tabularia_edit_sheets` as a `concept` Sheet named for the document — "Synopsis",
 "Query letter" — with the text in `notes`, and update that one next time rather
 than making another.
 
@@ -73,10 +73,11 @@ back a subplot they care about.
 - Do not hide the ending in a synopsis. Agents ask for it.
 - Do not set the Book's description from your back-cover copy, or change its
   title or subtitle, unless the Writer asks. When they do,
-  `tabularia_set_book_details` sets the description, subtitle and series name
+  `tabularia_edit_book (details)` sets the description, subtitle and series name
   the Book's published files carry; give it only the fields they approved.
 - Do not describe the book with praise — "gripping", "unforgettable". The
-  events have to do that.
+  events have to do that. An agent reads hundreds of these, and the habits
+  `natural-voice` lists are the ones they have learned to spot.
 - Do not change the Manuscript's wording, or suggest changes to it, as part of
   this job.
 

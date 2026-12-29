@@ -1,6 +1,6 @@
 ---
 name: prose-read
-description: Read a Tabularia chapter's prose at the sentence level — rhythm, repetition, adverbs, dialogue balance, readability — from counts Tabularia measures rather than numbers you estimate. Use when the Writer asks how their prose reads, whether it is repetitive, whether the sentences are samey, whether there is too much dialogue or description, whether the point of view slips, whether the characters sound alike, or asks for a style or readability check.
+description: Read a Tabularia chapter's prose at the sentence level — rhythm, repetition, adverbs, dialogue balance, readability, overused words, repeated phrases, spelling consistency, and dialogue tags — from counts Tabularia measures rather than numbers you estimate. Use when the Writer asks how their prose reads, whether it is repetitive, which words or phrases they overuse, whether they spell or hyphenate a word two ways, how they tag dialogue, whether the sentences are samey, whether it sounds AI-written or full of stock phrases, whether there is too much dialogue or description, whether the point of view slips, whether the characters sound alike, or asks for a style or readability check.
 ---
 
 <what-this-is>
@@ -24,7 +24,7 @@ A screenplay is not prose; use `screenplay-read`.
 
 This is the rule the whole skill rests on.
 
-`tabularia_prose_metrics` returns counts measured in Tabularia. Every figure it
+`tabularia_read_prose_metrics` returns counts measured in Tabularia. Every figure it
 covers must come from it. Do not estimate a word count, do not work out an
 average sentence length, do not say "roughly a third of this is dialogue" from
 reading it, and do not invent a score of your own from its numbers. Readability
@@ -36,12 +36,14 @@ A number guessed by eye is the problem, not a number as such. You will be
 confident and you will be wrong, and a Writer has no way to check. A number you
 invented is worse than no number, because it looks like the ones that are real.
 
-So when the Writer asks for a count the tool does not measure — passive
-constructions, filter words, dialogue tags, sentences opening with the same
-word — give it to them the first time they ask, and make it one they can check:
+Overused words, repeated phrases, words written two ways, and dialogue tags
+are measured too: ask for them with `reports` (see below). When the Writer asks
+for a count the tool does not measure — passive constructions, filter words,
+sentences opening with the same word — give it to them the first time they
+ask, and make it one they can check:
 
-1. Read the whole passage the count covers, with `tabularia_read_scope` or
-   `tabularia_read_window`, not a sample of it.
+1. Read the whole passage the count covers, with `tabularia_read_text (scene)` or
+   `tabularia_read_text (window)`, not a sample of it.
 2. Find every instance, and list them with their Block indexes. The list is the
    count; the number is only its length. If you can run code, count with it over
    the text you read.
@@ -59,16 +61,22 @@ Writer's question, not to your report.
 
 <how-to-read>
 
-1. `tabularia_list_scopes`, then `tabularia_prose_metrics` with `scope: "chapter"`
-   or `"scene"`. A whole-Manuscript read averages away the thing you are looking
-   for: one slow chapter disappears into eighty that are fine.
-2. Run it again on a chapter the Writer is happy with. **A number means nothing
-   on its own.** Fourteen adverbs per thousand words is neither good nor bad; it
-   is only interesting if their other chapters run at five.
-3. `tabularia_read_scope` to read the passage itself. The counts tell you where
-   to look; they never tell you what is wrong.
+1. `tabularia_read_prose_metrics` measures the whole Manuscript. Take that as the
+   Writer's baseline. **A number means nothing on its own.** Fourteen adverbs per
+   thousand words is neither good nor bad; it is only interesting if the book
+   around it runs at five.
+2. The whole-Manuscript figure averages away the thing you are looking for: one
+   slow chapter disappears into eighty that are fine. So find the Chapter the
+   Writer means with `tabularia_read_structure (scenes)`, or its Block range from its Outline
+   Anchor with `tabularia_read_timeline (anchors)`.
+3. Read the passage itself with `tabularia_read_text (scene)` or `tabularia_read_text (window)`.
+   The counts tell you where to look; they never tell you what is wrong.
 
-Check `tabularia_list_drafts` first — the counts measure what is showing.
+Tabularia does not measure one Chapter on its own. Say so rather than
+estimating its numbers, and if the Writer wants a count for it, make it the
+checkable kind described above.
+
+Check `tabularia_read_drafts (drafts)` first — the counts measure what is showing.
 
 </how-to-read>
 
@@ -95,6 +103,76 @@ Check `tabularia_list_drafts` first — the counts measure what is showing.
 
 </what-the-numbers-are-worth>
 
+<the-reports>
+
+Pass `reports` to `tabularia_read_prose_metrics` and it adds the counts the Writer
+sees in Studio's Reports tab. Ask only for the ones the question needs:
+
+- `overused`: hedging, telling, intensifying, nonspecific, and starter words.
+  Each row has the Writer's rate per 1,000 words, the rate in books published
+  2000 to 2019, and the rate across their own book when the scope is narrower.
+  `source` says which books: English fiction for fiction, or English books of
+  every kind for nonfiction and Articles. Scripts and poetry have no published
+  rate, so never quote one for them. `overUsual` is how many uses stand above the higher rate, and it
+  is there only when the gap is notable. `usualRows` are within the usual
+  range. `yourUsual` marks a word above the published rate but at the Writer's
+  own rate: a habit of the book rather than a slip in this chapter.
+- `phrases`: runs of three to five words used three times or more.
+- `consistency`: a word spelled, hyphenated, or capitalized more than one
+  way. Either spelling is right; the mix is the finding.
+- `dialogue`: the speech verbs that tag a quotation, how many of them are
+  _said_ or _asked_, and the tags an adverb props up.
+- `habits`: the patterns readers notice in prose that sounds generated.
+  `stockPhrasing` counts each habit the Stock phrasing lens tints, with its
+  rate per 1,000 words (English only). `sentenceRhythm` gives each Chapter's
+  average sentence length, `spreadWords` for how far lengths usually stray,
+  and `evenRuns`, the runs of four or more sentences in a paragraph that keep
+  nearly one length; `even` marks a Chapter whose lengths stay close together,
+  and `tooFew` one with too few sentences to say. `reusedWording` lists
+  passages of eight words or more that appear twice or more.
+
+Read them the way Studio shows them, as a comparison and a count and never a
+verdict. Start from the two or three rows with the largest `overUsual`, quote
+the figures the tool gave, and read the passages before you say anything:
+many of the uses will be exactly where they belong. What the Writer wants from
+this is where to look; whether each use stays is their call.
+
+The published rates come from Google Books Ngram and run slightly low, so say
+"about" when you quote one. A lopsided spelling set (_gray_ 41, _grey_ 3)
+usually means the rarer form is the slip, but ask which the Writer prefers
+before suggesting a change. A high share of _said_ and _asked_ is how dialogue
+is usually tagged; it is not something to fix.
+
+`habits` is evidence of habits, never of authorship. Do not tell the Writer
+their book reads as AI-written, and do not add the counts into a score. A
+Chapter marked `even`, or a run of `evenRuns`, is a place to read aloud; the
+fix is to vary a sentence, not to hit a number. A reused passage may be a
+deliberate refrain, so ask before you treat it as a slip.
+
+Both connectors read the Project's house style: a word the Writer set aside
+with Don't mark is left out, and Your words are counted.
+
+</the-reports>
+
+<what-is-yours-to-do>
+
+Tabularia counts the words that recur and points at them, and it stops there
+on purpose. A judgment about the text as a whole is your work, made by
+reading the Manuscript rather than the counts:
+
+- a critique of a chapter, or a summary of one or of the book;
+- an opinion on readability, pace, or tone;
+- a blurb or back-cover copy, which `synopsis-and-query` covers;
+- suggestions for rephrasing a passage.
+
+Read the text itself with `tabularia_read_text (scene)`, `tabularia_read_text (window)`, or
+`tabularia_read_text (continuous)`. Any change of wording goes to the Writer as a
+suggestion they accept or decline: `tabularia_propose_edit` for a passage, a
+Draft for a longer rewrite, as `line-edit` describes. Never present your own
+judgment as a Tabularia measure, and never invent a score.
+
+</what-is-yours-to-do>
+
 <what-the-counts-do-not-see>
 
 Editors name a handful of problems more often than any other, and none of them
@@ -114,6 +192,12 @@ one only when it is plainly there:
   other's names; a scene where every third line does reads as stiff.
 - **Exposition in the dialogue.** One character telling another what they both
   already know, for the reader's benefit.
+- **Everyone says exactly what they mean.** People hedge, change the subject,
+  and answer a question with another. Where a scene has tension and every line
+  is a direct answer, point to the line where someone would have dodged.
+- **Too much business between the lines.** A nod, a sigh, or a sip after every
+  speech stops the talk it was meant to support. Name the run of them, and the
+  one or two that tell us something.
 
 Cite the Blocks for each, like every other finding. Two of these in a read is
 plenty.
@@ -136,7 +220,7 @@ Three are worth looking for, and two of them are already measured.
   feels generated. Prose that reads as human usually swings widely — a
   four-word sentence against a forty-word one — and a coefficient of variation
   above about 0.5 is comfortable.
-- **Reused wording.** Check `echoes` and run `tabularia_search` on any sentence
+- **Reused wording.** Check `echoes` and run `tabularia_find_words` on any sentence
   that felt familiar. A clause repeated near-verbatim in two chapters is the
   tell a reader meets fastest, and it happens honestly: a Writer drafts the
   same explanation twice months apart.

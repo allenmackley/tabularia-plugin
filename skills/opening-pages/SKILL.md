@@ -19,10 +19,10 @@ changes.
 
 <read-what-they-would-read>
 
-1. `tabularia_list_drafts`, then `tabularia_project_metadata` to find where the
+1. `tabularia_read_drafts (drafts)`, then `tabularia_read_structure (outline)` to find where the
    body begins. Front matter is not what an agent reads first; start at the
    first Chapter.
-2. Read about 3,000 words from there with `tabularia_read_window` — the length
+2. Read about 3,000 words from there with `tabularia_read_text (window)` — the length
    of the ten pages most submissions ask for — and stop. Do not read further
    before giving the verdict: the point is to judge what the agent sees.
 3. Ask the genre if the Project does not say. A thriller and a literary novel
@@ -44,8 +44,14 @@ The problems agents name most often in openings:
 - **Explanation before interest.** History, world rules or family trees the
   reader has not yet been made to care about.
 - **Too many names at once.** More than three or four characters introduced
-  before the reader has a grip on one.
-- **Prose that gets in the way.** Run `tabularia_prose_metrics` on the opening
+  before the reader has a grip on one. Invented words count too. In fantasy and
+  science fiction, list the made-up places, titles, and objects on these pages
+  and say which could wait until the reader needs them.
+- **Danger before we care.** A chase, a death, or a battle that happens to
+  someone we have not met. Trouble can come in the first line, but the reader
+  needs a person to fear for. A prologue that spends its feeling on a character
+  who then vanishes asks them to start again in chapter one.
+- **Prose that gets in the way.** Run `tabularia_read_prose_metrics` on the opening
   Chapter and compare it with a later one. Read the counts the way `prose-read`
   says to; an opening noticeably flatter or more adverb-heavy than the rest of
   the book is a finding.
@@ -60,7 +66,7 @@ Prologues are not banned; ones that delay the story are the trouble.
 
 Start with the verdict an agent would reach: where they would stop reading, if
 they would, and why, citing the Block. Then up to three findings, each anchored
-with `tabularia_add_comment` on the passage it is about. Say what is working too,
+with `tabularia_comment_on_text` on the passage it is about. Say what is working too,
 in a line.
 
 If the Writer then wants the opening rewritten, that is a Draft: offer one, and

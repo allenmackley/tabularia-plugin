@@ -15,22 +15,26 @@ alternatives the Writer compares.
 
 <find-the-passages>
 
-1. Read `tabularia_list_drafts`, `tabularia_list_timelines`, and the relevant
-   Sheets. Check which Scoped Drafts are showing. The remote connector captures
+1. Read `tabularia_read_drafts (drafts)`, `tabularia_read_timeline (timelines)`, and the relevant
+   Sheets. Check which Scoped Drafts are showing. The connector captures
    the last synced Base Manuscript, so say that plainly if the Writer is looking
    at different wording in a showing Draft.
 2. For a new Timeline, search the Manuscript for the people, places, objects,
    and events the Writer named. Read each search page until `truncated` is
-   false, then read the candidate passages. A mention is not automatically a
+   false, then read the candidate passages. For several wordings in one Project,
+   `tabularia_find_words` with queries gives independent counts and `nextFrom` positions.
+   Read selected stable IDs together with `tabularia_read_text (passages)`, continuing
+   any truncated paragraph with its `nextOffset`. Keep the source identities
+   together and read again if the source changed. A mention is not automatically a
    scene in the thread. Include a passage because it changes the thread, not
    merely because a name occurs in it.
 3. Reuse the existing Timeline when it already tracks that thread. Otherwise
-   call `tabularia_create_timeline`, then `tabularia_add_timeline_marker` for
-   the selected passages. Read `tabularia_list_timelines` again and check that
+   call `tabularia_create_timeline`, then `tabularia_mark_timeline` for
+   the selected passages. Read `tabularia_read_timeline (timelines)` again and check that
    every intended marker arrived. Creating markers changes the Timeline, so
    tell the Writer what was marked.
 4. For a filtered Outline, read the Outline markers from
-   `tabularia_list_timelines`. Choose the exact marker ids of the visible rows
+   `tabularia_read_timeline (timelines)`. Choose the exact marker ids of the visible rows
    the Writer described. Check each row's role and passage; a Chapter row
    captures its whole Chapter, while a Scene row captures that Scene. An
    Outline search or label filter in the Writer's browser is not available to
@@ -41,18 +45,18 @@ alternatives the Writer compares.
 
 <capture-and-revise>
 
-1. Call `tabularia_create_draft_from_source` with the Timeline id, or with
+1. Call `tabularia_manage_drafts (capture)` with the Timeline id, or with
    `sourceKind: outline-filter` and exactly the selected Outline marker ids.
    Name the Draft for the thread and the revision idea. It starts inactive and
    records a fixed capture of the source's current Blocks; later marker or
    filter changes do not silently widen it. If this tool is unavailable, say
    that the current connector cannot retain the named source rather than
-   passing guessed Block ids to `tabularia_create_draft`.
+   passing guessed Block ids to `tabularia_manage_drafts (create)`.
 2. Read the captured passages immediately before rewriting. Plan changes by
    cause and effect across the thread: what the character knows, what happens,
-   what each scene now needs to set up or pay off. Keep the Writer's voice and
-   preserve formatting in Markdown.
-3. Call `tabularia_write_draft` only for Blocks the new Draft covers. Use the
+   what each scene now needs to set up or pay off. Keep the Writer's voice,
+   following `natural-voice`, and preserve formatting in Markdown.
+3. Call `tabularia_edit_blocks (rewrite)` only for Blocks the new Draft covers. Use the
    returned Draft id, and supply the exact `readText` from the fresh read so a
    moved paragraph is refused. Read again after a conflict; never guess a new
    offset or overwrite a changed Block.
